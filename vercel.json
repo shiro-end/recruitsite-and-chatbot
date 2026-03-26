@@ -1,0 +1,5 @@
+{
+  "buildCommand": "pnpm --filter @workspace/recruit-site run build",
+  "outputDirectory": "artifacts/recruit-site/dist/public",
+  "installCommand": "pnpm install"
+}
