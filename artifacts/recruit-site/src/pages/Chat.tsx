@@ -160,7 +160,7 @@ export default function Chat() {
     const availableQuestions = selectedJob?.questions.filter(q => !askedQuestions.includes(q.q)) || [];
     
     // Only show options if AI is not currently typing
-    const showOptions = !isTyping && !showOtherInput && (availableQuestions.length > 0 || true);
+    const showOptions = !isTyping && !showOtherInput;
 
     return (
       <div className="max-w-3xl mx-auto h-[100dvh] flex flex-col bg-background/50 backdrop-blur-3xl shadow-2xl md:border-x border-border">
