@@ -24,6 +24,20 @@ const iconMap: Record<string, React.ElementType> = {
   Briefcase, Megaphone, Code2, Lightbulb, ShoppingCart
 };
 
+function getSurname(fullName: string): string {
+  return fullName.split(' ')[0] + 'さん';
+}
+
+function getTagStyle(tag: string): string {
+  if (tag === 'メンバー' || tag === '管理職') {
+    return 'bg-indigo-50 text-indigo-600';
+  }
+  if (tag === '異業種から転職' || tag === '社内公募で異動') {
+    return 'bg-amber-50 text-amber-700';
+  }
+  return 'bg-teal-50 text-teal-700';
+}
+
 function JobCard({
   job,
   idx,
@@ -94,22 +108,37 @@ function JobCard({
                   <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-none text-primary text-sm font-bold">
                     {emp.name.charAt(0)}
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-foreground group-hover/emp:text-primary transition-colors leading-tight">
-                      {emp.name}
-                    </p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <p className="text-sm font-semibold text-foreground group-hover/emp:text-primary transition-colors leading-tight">
+                        {getSurname(emp.name)}
+                      </p>
+                      <span className={cn(
+                        "text-[10px] font-medium px-1.5 py-0.5 rounded-full whitespace-nowrap",
+                        emp.joinType === '新卒'
+                          ? "bg-blue-50 text-blue-600"
+                          : "bg-emerald-50 text-emerald-600"
+                      )}>
+                        {emp.joinType}
+                      </span>
+                    </div>
                     <p className="text-xs text-muted-foreground mt-0.5 leading-tight">
                       {emp.years}年目 · {emp.branch}
                     </p>
+                    <div className="flex flex-wrap gap-1 mt-1.5">
+                      {emp.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={cn(
+                            "text-[10px] font-medium px-1.5 py-0.5 rounded-full whitespace-nowrap",
+                            getTagStyle(tag)
+                          )}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <span className={cn(
-                    "text-[10px] font-medium px-2 py-0.5 rounded-full flex-none whitespace-nowrap",
-                    emp.joinType === '新卒'
-                      ? "bg-blue-50 text-blue-600"
-                      : "bg-emerald-50 text-emerald-600"
-                  )}>
-                    {emp.joinType}
-                  </span>
                 </button>
               ))}
             </div>
@@ -150,7 +179,8 @@ export default function Chat() {
 
   const buildGreeting = (job: JobRole, employee: Employee | null): string => {
     if (employee) {
-      return `こんにちは！${employee.name}です。${job.name}として${employee.branch}に勤務して${employee.years}年になります（${employee.joinType}入社）。${job.name}についてどんなことでも聞いてください。よくある質問を選ぶか、「その他」から自由に入力してください。`;
+      const displayName = getSurname(employee.name);
+      return `こんにちは！${displayName}です。${job.name}として${employee.branch}に勤務して${employee.years}年になります（${employee.joinType}入社）。${job.name}についてどんなことでも聞いてください。よくある質問を選ぶか、「その他」から自由に入力してください。`;
     }
     return `こんにちは！${job.name}担当AIです。${job.name}についてどんなことでも聞いてください。よくある質問を選ぶか、「その他」から自由に入力してください。`;
   };
@@ -257,7 +287,7 @@ export default function Chat() {
     const askedQuestions = messages.filter(m => m.role === 'user').map(m => m.content);
     const availableQuestions = job.questions.filter(q => !askedQuestions.includes(q.q));
     const showOptions = !isTyping && !showOtherInput;
-    const headerName = employee ? `${employee.name}（${job.name}）` : `${job.name}担当 AI`;
+    const headerName = employee ? `${getSurname(employee.name)}（${job.name}）` : `${job.name}担当 AI`;
 
     return (
       <div className="max-w-3xl mx-auto h-[100dvh] flex flex-col bg-background/50 backdrop-blur-3xl shadow-2xl md:border-x border-border">
