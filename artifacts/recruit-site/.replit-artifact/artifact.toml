@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "デモ株式会社 採用サイト"
+version = "1.0.0"
+id = "artifacts/recruit-site"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18659
+
+[services.development]
+run = "pnpm --filter @workspace/recruit-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/recruit-site", "run", "build" ]
+publicDir = "artifacts/recruit-site/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18659"
+BASE_PATH = "/"

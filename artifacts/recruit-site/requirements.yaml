@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For page transitions, chat bubble animations, and smooth UI interactions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to safely merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/recruit-site/public/images/hero-bg.png"
+    description: "Modern minimalist corporate office building exterior, glass facade, bright clear day, abstract professional photography"
+    aspect_ratio: "16:9"
+  - path: "artifacts/recruit-site/public/images/avatar-ai.png"
+    description: "Friendly professional 3D animated avatar of a Japanese corporate employee, clean white background, soft lighting"
+    aspect_ratio: "1:1"
+
+notes:
+  - "The app relies on VITE_OPENAI_API_KEY environment variable for the 'Other' text input chat functionality."
+  - "All routing is handled via wouter."
+  - "No backend API is required, everything is mocked or calls OpenAI directly."
