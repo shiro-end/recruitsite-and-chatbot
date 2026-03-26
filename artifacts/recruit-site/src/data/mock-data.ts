@@ -3,11 +3,20 @@ export interface Question {
   a: string;
 }
 
+export interface Employee {
+  name: string;
+  years: number;
+  branch: string;
+  joinType: '新卒' | '中途';
+  title: string;
+}
+
 export interface JobRole {
   id: string;
   name: string;
   icon: string;
   description: string;
+  employees: Employee[];
   questions: Question[];
 }
 
@@ -17,6 +26,11 @@ export const JOB_ROLES: JobRole[] = [
     name: '営業職',
     icon: 'Briefcase',
     description: '顧客の課題を解決し、新しい価値を提案する仕事',
+    employees: [
+      { name: '田中 誠一', years: 3, branch: '東京本社', joinType: '新卒', title: '主任' },
+      { name: '佐藤 美穂', years: 7, branch: '大阪支店', joinType: '中途', title: '課長代理' },
+      { name: '鈴木 拓也', years: 1, branch: '名古屋支店', joinType: '新卒', title: '担当' },
+    ],
     questions: [
       {
         q: '1日の仕事の流れを教えてください',
@@ -41,6 +55,11 @@ export const JOB_ROLES: JobRole[] = [
     name: 'マーケティング職',
     icon: 'Megaphone',
     description: '市場のニーズを捉え、戦略的なプロモーションを仕掛ける',
+    employees: [
+      { name: '山田 花子', years: 5, branch: '東京本社', joinType: '新卒', title: '係長' },
+      { name: '伊藤 健太', years: 2, branch: '東京本社', joinType: '新卒', title: '担当' },
+      { name: '中村 亜紀', years: 9, branch: '福岡支店', joinType: '中途', title: 'マネージャー' },
+    ],
     questions: [
       {
         q: 'マーケティング部門の主な業務は？',
@@ -65,6 +84,11 @@ export const JOB_ROLES: JobRole[] = [
     name: '技術開発職',
     icon: 'Code2',
     description: '最先端の技術を用いて自社プロダクトを創り出す',
+    employees: [
+      { name: '小林 翔太', years: 4, branch: '東京本社', joinType: '新卒', title: 'シニアエンジニア' },
+      { name: '加藤 由美', years: 6, branch: '横浜オフィス', joinType: '中途', title: 'テックリード' },
+      { name: '渡辺 直樹', years: 1, branch: '東京本社', joinType: '新卒', title: '担当' },
+    ],
     questions: [
       {
         q: 'どんな技術スタックを使っていますか？',
@@ -89,6 +113,10 @@ export const JOB_ROLES: JobRole[] = [
     name: '経営企画職',
     icon: 'Lightbulb',
     description: '会社の未来を描き、事業全体をドライブする中枢部門',
+    employees: [
+      { name: '木村 大輔', years: 8, branch: '東京本社', joinType: '中途', title: '課長' },
+      { name: '林 さくら', years: 3, branch: '東京本社', joinType: '新卒', title: '担当' },
+    ],
     questions: [
       {
         q: '経営企画部門の仕事内容は？',
@@ -113,6 +141,11 @@ export const JOB_ROLES: JobRole[] = [
     name: '購買・調達職',
     icon: 'ShoppingCart',
     description: '最適な資材を調達し、ビジネスの土台を支える',
+    employees: [
+      { name: '松本 浩二', years: 12, branch: '東京本社', joinType: '中途', title: '部長代理' },
+      { name: '井上 彩', years: 2, branch: '名古屋支店', joinType: '新卒', title: '担当' },
+      { name: '清水 隆史', years: 5, branch: '大阪支店', joinType: '新卒', title: '主任' },
+    ],
     questions: [
       {
         q: '購買部門の主な業務を教えてください',
