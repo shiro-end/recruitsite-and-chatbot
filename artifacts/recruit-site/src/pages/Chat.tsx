@@ -51,9 +51,11 @@ function JobCard({
       <button
         onClick={() => onSelectJob(job)}
         className={cn(
-          "w-full text-left p-6 rounded-2xl bg-card border-2 border-border shadow-sm",
+          "w-full text-left rounded-2xl bg-card border-2 border-border shadow-sm",
           "transition-all duration-300 group relative overflow-hidden",
-          hovered ? "border-primary/50 shadow-xl shadow-primary/10 -translate-y-1" : ""
+          hovered
+            ? "p-7 border-primary/50 shadow-2xl shadow-primary/15 -translate-y-2 scale-[1.03]"
+            : "p-6"
         )}
       >
         <div className={cn(
@@ -74,12 +76,12 @@ function JobCard({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute left-0 right-0 top-full mt-2 z-50 bg-white rounded-2xl border border-border shadow-2xl shadow-black/10 p-4"
+            className="absolute left-1/2 -translate-x-1/2 top-full mt-3 z-50 bg-white rounded-2xl border border-border shadow-2xl shadow-black/10 p-4 w-[300px]"
           >
             <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">
               担当OB/OGを選ぶ
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {job.employees.map((emp) => (
                 <button
                   key={emp.name}
@@ -89,19 +91,19 @@ function JobCard({
                   }}
                   className="flex items-center gap-3 text-left px-3 py-2.5 rounded-xl hover:bg-primary/5 border border-transparent hover:border-primary/20 transition-all group/emp"
                 >
-                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-none text-primary text-xs font-bold">
+                  <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-none text-primary text-sm font-bold">
                     {emp.name.charAt(0)}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground group-hover/emp:text-primary transition-colors">
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-foreground group-hover/emp:text-primary transition-colors leading-tight">
                       {emp.name}
                     </p>
-                    <p className="text-xs text-muted-foreground truncate">
-                      {emp.years}年目 · {emp.branch} · {emp.joinType}入社
+                    <p className="text-xs text-muted-foreground mt-0.5 leading-tight">
+                      {emp.years}年目 · {emp.branch}
                     </p>
                   </div>
                   <span className={cn(
-                    "text-[10px] font-medium px-2 py-0.5 rounded-full flex-none",
+                    "text-[10px] font-medium px-2 py-0.5 rounded-full flex-none whitespace-nowrap",
                     emp.joinType === '新卒'
                       ? "bg-blue-50 text-blue-600"
                       : "bg-emerald-50 text-emerald-600"
@@ -222,6 +224,7 @@ export default function Chat() {
         </motion.div>
         <h1 className="text-3xl font-bold text-foreground mb-4">話を聞きたい職種を選んでください</h1>
         <p className="text-muted-foreground">カードにカーソルを乗せると担当OB/OGを選べます</p>
+        <p className="text-xs text-muted-foreground/60 mt-1">※ 氏名は全て仮名です</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
