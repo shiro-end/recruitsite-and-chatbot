@@ -201,8 +201,10 @@ export default function Chat() {
     setMessages(prev => [...prev, userMsg]);
 
     setIsTyping(true);
-    const speakerName = context.employee ? context.employee.name : context.job.name;
-    const aiResponseText = await askOpenAI(speakerName, userText, messages);
+    const roleName = context.employee
+      ? `${context.employee.name}（${context.job.name}）`
+      : context.job.name;
+    const aiResponseText = await askOpenAI(roleName, userText, messages);
     setIsTyping(false);
     setMessages(prev => [...prev, { id: Date.now().toString(), role: 'ai', content: aiResponseText }]);
   };
